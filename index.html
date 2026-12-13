@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiteNus — Crave. Click. Crunch | BINUS Medan Pre-Order</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233E2315'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23F9F4EA' font-family='Georgia,serif' font-size='36' font-weight='bold'%3EB%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#3E2315',
+                        espressoDark: '#2B170D',
+                        cream: '#F9F4EA',
+                        sand: '#EFE6D5',
+                        crimson: '#9E1B1B',
+                        crimsonDark: '#7A1313',
+                        ink: '#24150E',
+                        muted: '#7A6659'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-cream text-ink font-sans antialiased selection:bg-crimson selection:text-cream overflow-x-hidden">
+
+    <header
+        class="sticky top-0 z-40 bg-espresso text-cream border-b editorial-border-light backdrop-blur-md bg-opacity-95">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+
+            <a href="#" class="flex flex-col leading-none group">
+                <div class="flex items-baseline gap-2.5">
+                    <span class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-cream">Bite<span
+                            class="font-serif italic font-normal text-sand">Nus</span></span>
+                    <span
+                        class="hidden sm:inline-block text-[10px] font-serif italic tracking-wider text-sand/90">Crave.
+                        Click. Crunch</span>
+                </div>
+                <span class="text-[9px] uppercase tracking-[0.28em] text-sand/65 mt-1">BINUS Medan Pre-Order</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-2.5">
+                <a href="#hero-spotlight"
+                    class="px-4 py-1.5 rounded-full border border-cream/30 text-xs uppercase tracking-widest hover:bg-cream hover:text-espresso transition-all">Spotlight</a>
+                <a href="#katalog-po"
+                    class="px-4 py-1.5 rounded-full border border-cream/30 text-xs uppercase tracking-widest hover:bg-cream hover:text-espresso transition-all">Catalog</a>
+                <a href="#titip-po"
+                    class="px-4 py-1.5 rounded-full border border-cream/30 text-xs uppercase tracking-widest hover:bg-cream hover:text-espresso transition-all">Titip
+                    PO</a>
+                <button type="button" onclick="openChatModal()"
+                    class="px-4 py-1.5 rounded-full border border-cream/30 text-xs uppercase tracking-widest hover:bg-cream hover:text-espresso transition-all">Chat</button>
+                <button onclick="openHubModal('seller')"
+                    class="px-4 py-1.5 rounded-full border border-cream/30 text-xs uppercase tracking-widest hover:bg-cream hover:text-espresso transition-all">Seller
+                    Hub</button>
+            </nav>
+
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <button type="button" onclick="openChatModal()"
+                    class="relative px-3.5 py-2 rounded-full border border-cream/30 text-xs uppercase tracking-wider hover:bg-cream/10 transition-all flex items-center gap-2"
+                    title="Chat Penjual">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+                    </svg>
+                    <span class="hidden md:inline">Chat</span>
+                    <span id="chatBadgeCount"
+                        class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-sand text-espresso">0</span>
+                </button>
+                <button onclick="openHubModal('orders')"
+                    class="relative px-3.5 py-2 rounded-full border border-cream/30 text-xs uppercase tracking-wider hover:bg-cream/10 transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+                    </svg>
+                    <span class="hidden sm:inline">Pesanan</span>
+                    <span id="orderBadgeCount"
+                        class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-crimson text-cream">0</span>
+                </button>
+
+                <div id="authHeaderSlot">
+                    <button onclick="openAuthModal('signin')"
+                        class="px-5 py-2 rounded-full bg-cream text-espresso text-xs uppercase tracking-widest font-semibold hover:bg-sand transition-all">
+                        Sign In
+                    </button>
+                </div>
+
+                <button onclick="toggleMobileMenu()"
+                    class="lg:hidden p-2 rounded-full border border-cream/30 text-cream" aria-label="Toggle Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu"
+            class="hidden lg:hidden bg-espressoDark border-t editorial-border-light px-6 py-5 space-y-3">
+            <div class="text-[11px] font-serif italic text-sand/85 pb-1">Crave. Click. Crunch — BINUS Medan Pre-Order
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <a href="#hero-spotlight" onclick="toggleMobileMenu()"
+                    class="px-4 py-2 rounded-full border border-cream/30 text-xs uppercase tracking-widest text-cream">Spotlight</a>
+                <a href="#katalog-po" onclick="toggleMobileMenu()"
+                    class="px-4 py-2 rounded-full border border-cream/30 text-xs uppercase tracking-widest text-cream">Catalog</a>
+                <a href="#titip-po" onclick="toggleMobileMenu()"
+                    class="px-4 py-2 rounded-full border border-cream/30 text-xs uppercase tracking-widest text-cream">Titip
+                    PO</a>
+                <button type="button" onclick="toggleMobileMenu(); openChatModal()"
+                    class="px-4 py-2 rounded-full border border-cream/30 text-xs uppercase tracking-widest text-cream">Chat
+                    Penjual</button>
+                <button onclick="toggleMobileMenu(); openHubModal('seller')"
+                    class="px-4 py-2 rounded-full border border-cream/30 text-xs uppercase tracking-widest text-cream">Seller
+                    Hub</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero-spotlight" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()"
+        class="bg-espresso text-cream pt-6 pb-14 sm:pt-10 sm:pb-20 relative overflow-hidden">
+
+        <div class="absolute top-0 left-0 right-0 h-1 bg-cream/10">
+            <div id="carouselProgressBar" class="h-full bg-crimson slide-progress-active"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b editorial-border-light">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="inline-block w-2 h-2 rounded-full bg-crimson"></span>
+                    <span class="text-xs uppercase tracking-[0.22em] text-sand/85 font-semibold">Promo & Populer Minggu
+                        Ini</span>
+                    <span class="hidden md:inline-block text-sand/40">|</span>
+                    <span class="hidden md:inline-block font-serif italic text-sm text-sand/90">Crave. Click.
+                        Crunch</span>
+                    <button type="button" id="bitenusModeBadge" onclick="showModeInfoToast()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-espressoDark/80 border border-cream/20 text-[10px] uppercase tracking-wider font-semibold text-sand hover:border-cream/50 transition-all">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                        <span>Mode Lokal (Demo)</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span id="slideCounterLabel" class="text-xs font-mono tracking-widest text-sand/80">01 / 05</span>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="prevSlide()"
+                            class="p-2 rounded-full border border-cream/30 text-cream hover:bg-cream hover:text-espresso transition-all"
+                            aria-label="Slide Sebelumnya">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                            </svg>
+                        </button>
+                        <button onclick="nextSlide()"
+                            class="p-2 rounded-full border border-cream/30 text-cream hover:bg-cream hover:text-espresso transition-all"
+                            aria-label="Slide Berikutnya">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="spotlightDisplay" class="pt-7 sm:pt-10 min-h-[520px] flex flex-col justify-center">
+
+            </div>
+
+            <div class="mt-10 pt-6 border-t editorial-border-light">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-sand/65">Daftar Sorotan & Iklan PO Populer
+                        (Klik untuk lompat ke slide)</span>
+                    <span id="carouselStatusText" class="text-[10px] uppercase tracking-widest text-sand/60">Auto-Slide
+                        Aktif (4.5d)</span>
+                </div>
+                <div id="carouselThumbnails" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-cream text-ink py-16 sm:py-24 border-b editorial-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8">
+            <div class="max-w-3xl mb-12 sm:mb-16">
+                <p class="text-xs uppercase tracking-[0.26em] text-crimson font-semibold mb-3">BiteNus — Crave. Click.
+                    Crunch</p>
+                <h2
+                    class="font-display text-3xl sm:text-5xl font-bold leading-[1.12] tracking-tight text-espresso uppercase">
+                    Dari Dapur Mahasiswa, Diantar Langsung Ke <span
+                        class="font-serif italic font-normal lowercase text-crimson">titik temu</span> Kampus.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-sand border editorial-border">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+                            alt="Artisan student homemade baking" class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/800x600/EFE6D5/3E2315?text=Homemade+Kitchen'">
+                    </div>
+                    <p class="text-sm leading-relaxed text-ink/80">
+                        Banyak kreasi kuliner terbaik mahasiswa BINUS Medan sebelumnya hanya berputar di lingkaran
+                        pertemanan dekat. BiteNus membuka akses katalog Pre-Order terpusat agar seluruh BINUSIAN dapat
+                        menemukan, memesan, dan menjadwalkan pengambilan makanan secara terstruktur.
+                    </p>
+                    <div
+                        class="pt-2 border-t editorial-border flex items-center justify-between text-xs uppercase tracking-widest text-muted">
+                        <span>Verifikasi Akun</span>
+                        <span class="font-semibold text-espresso">@binus.ac.id & NIM</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="rounded-2xl overflow-hidden aspect-square bg-sand border editorial-border shadow-md">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80"
+                            alt="Fresh pastries ready for campus pickup" class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/800x800/EFE6D5/3E2315?text=Campus+Batch+PO'">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="pb-4 border-b editorial-border">
+                            <span class="text-[11px] uppercase tracking-[0.22em] text-crimson font-semibold">Jadwal &
+                                Titik Drop-Off Kampus</span>
+                            <p class="font-serif italic text-xl text-espresso mt-1">Aturan main sederhana untuk
+                                transaksi bebas antre di sela jadwal kuliah.</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3.5">
+                                <span class="font-serif italic text-lg font-bold text-crimson">01</span>
+                                <div>
+                                    <h3 class="text-sm font-bold text-espresso uppercase tracking-wide">Sesi Istirahat
+                                        Siang</h3>
+                                    <p class="text-xs text-muted mt-0.5">12.00 — 13.00 WIB | Lobi Utama & Area Kantin
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <span class="font-serif italic text-lg font-bold text-crimson">02</span>
+                                <div>
+                                    <h3 class="text-sm font-bold text-espresso uppercase tracking-wide">Sesi Pergantian
+                                        Kelas Sore</h3>
+                                    <p class="text-xs text-muted mt-0.5">15.00 — 16.00 WIB | Lobi Utama BINUS Medan</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <span class="font-serif italic text-lg font-bold text-crimson">03</span>
+                                <div>
+                                    <h3 class="text-sm font-bold text-espresso uppercase tracking-wide">Sesi Pulang
+                                        Kuliah</h3>
+                                    <p class="text-xs text-muted mt-0.5">17.30 — 18.30 WIB | Lobi Utama & Area Parkir
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3">
+                            <button onclick="openAuthModal('register')"
+                                class="px-6 py-3 rounded-full bg-espresso text-cream text-xs uppercase tracking-widest font-semibold hover:bg-crimson transition-all">
+                                Daftar Akun BINUSIAN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="katalog-po" class="bg-cream text-ink py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.26em] text-muted mb-2">Kloter Aktif Minggu Ini</p>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-espresso">
+                        Discover <span class="font-serif italic font-normal lowercase text-crimson">open</span>
+                        Pre-Orders
+                    </h2>
+                </div>
+
+                <div class="w-full md:w-72">
+                    <input type="text" id="catalogSearch" oninput="renderMenuGrid()"
+                        placeholder="Cari menu, penjual, jurusan..."
+                        class="w-full px-4 py-2.5 rounded-full bg-sand/70 border editorial-border text-xs text-ink placeholder:text-muted focus:outline-none focus:border-espresso">
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-6 mb-8 border-b editorial-border">
+                <button onclick="setFilter('ALL')" id="filter-ALL"
+                    class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold bg-espresso text-cream transition-all whitespace-nowrap">Semua
+                    Kloter</button>
+                <button onclick="setFilter('OPEN_TODAY')" id="filter-OPEN_TODAY"
+                    class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium border editorial-border text-espresso hover:bg-sand transition-all whitespace-nowrap">Open
+                    PO Hari Ini</button>
+                <button onclick="setFilter('READY_BESOK')" id="filter-READY_BESOK"
+                    class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium border editorial-border text-espresso hover:bg-sand transition-all whitespace-nowrap">Ready
+                    Besok</button>
+                <button onclick="setFilter('TEMAN_NUGAS')" id="filter-TEMAN_NUGAS"
+                    class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium border editorial-border text-espresso hover:bg-sand transition-all whitespace-nowrap">Teman
+                    Nugas</button>
+                <button onclick="setFilter('LAUK_KOST')" id="filter-LAUK_KOST"
+                    class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium border editorial-border text-espresso hover:bg-sand transition-all whitespace-nowrap">Lauk
+                    Anak Kost</button>
+                <button onclick="setFilter('DESSERT')" id="filter-DESSERT"
+                    class="filter-pill px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium border editorial-border text-espresso hover:bg-sand transition-all whitespace-nowrap">Dessert
+                    & Bakery</button>
+            </div>
+
+            <div id="menuGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+
+            </div>
+        </div>
+    </section>
+
+    <section id="titip-po" class="bg-crimson text-cream py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-xs uppercase tracking-[0.26em] text-sand/80 mb-2">Community Driven Menu</p>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">
+                    The <span class="font-serif italic font-normal">craving</span> Board
+                </h2>
+                <p class="text-sm text-cream/85 mt-3 leading-relaxed">
+                    Belum menemukan makanan yang kamu mau di kloter minggu ini? Ajukan permintaan menu di papan Titip PO
+                    atau buka kloter jualanmu sendiri.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <div class="lg:col-span-7 bg-espressoDark/40 border editorial-border-light rounded-3xl p-6 sm:p-8">
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b editorial-border-light">
+                        <div>
+                            <h3 class="font-display text-xl font-bold">Request & Titip PO Mahasiswa</h3>
+                            <p class="text-xs text-sand/75 mt-0.5">Vote menu yang paling banyak diinginkan BINUSIAN</p>
+                        </div>
+                        <form onsubmit="submitWishlist(event)" class="flex gap-2">
+                            <input type="text" id="wishlistInput" required placeholder="Contoh: Dimsum Mentai..."
+                                class="px-3.5 py-2 rounded-full bg-cream/10 border editorial-border-light text-xs text-cream placeholder:text-cream/50 focus:outline-none focus:border-cream">
+                            <button type="submit"
+                                class="px-4 py-2 rounded-full bg-cream text-espresso text-xs uppercase tracking-wider font-bold hover:bg-sand transition-all whitespace-nowrap">
+                                + Request
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="wishlistContainer" class="space-y-3">
+
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-cream text-ink rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <span
+                        class="inline-block px-3 py-1 rounded-full bg-sand text-espresso text-[10px] uppercase tracking-widest font-bold mb-3">Student
+                        Entrepreneur</span>
+                    <h3 class="font-display text-2xl font-bold text-espresso leading-tight">Buka Kloter PO Makananmu
+                    </h3>
+                    <p class="text-xs text-muted mt-2 leading-relaxed">
+                        Lengkapi foto hidangan, bahan utama, dan varian rasa agar mahasiswa BINUS Medan makin yakin
+                        memesan.
+                    </p>
+
+                    <form onsubmit="handleQuickCreatePO(event)" class="mt-5 space-y-3.5">
+
+                        <div>
+                            <label
+                                class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1.5">Foto
+                                Makanan (Upload atau Pilih Preset)</label>
+                            <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-sand/60 border editorial-border">
+                                <img id="newMenuPreviewImg"
+                                    src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80"
+                                    alt="Preview Menu"
+                                    class="w-16 h-16 rounded-xl object-cover border editorial-border shrink-0">
+                                <div class="flex-1 min-w-0 space-y-1.5">
+                                    <label
+                                        class="inline-block px-3 py-1.5 rounded-full bg-espresso text-cream text-[10px] uppercase tracking-wider font-semibold cursor-pointer hover:bg-crimson transition-all">
+                                        Pilih Foto dari Perangkat
+                                        <input type="file" id="newMenuPhotoFile" accept="image/*"
+                                            onchange="previewSellerPhoto(event)" class="hidden">
+                                    </label>
+                                    <select id="newMenuPresetPhoto" onchange="applyPresetPhoto(this.value)"
+                                        class="w-full px-2.5 py-1 rounded-lg bg-cream border editorial-border text-[11px] text-ink focus:outline-none">
+                                        <option
+                                            value="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=85">
+                                            Preset: Rice Bowl / Makanan Berat</option>
+                                        <option
+                                            value="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=900&q=85">
+                                            Preset: Bakery & Pastry</option>
+                                        <option
+                                            value="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85">
+                                            Preset: Dimsum / Snack Gurih</option>
+                                        <option
+                                            value="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85">
+                                            Preset: Dessert & Brownies</option>
+                                        <option
+                                            value="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85">
+                                            Preset: Matcha / Minuman & Cup</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Nama
+                                Menu PO</label>
+                            <input type="text" id="newMenuTitle" required placeholder="Contoh: Risol Mayo Smoked Beef"
+                                class="w-full px-3.5 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Deskripsi
+                                Singkat Menu</label>
+                            <input type="text" id="newMenuSubtitle" required
+                                placeholder="Contoh: Kulit renyah isi smoked beef, telur, dan saus mayo homemade"
+                                class="w-full px-3.5 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Bahan
+                                Utama yang Digunakan (3 Poin)</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <input type="text" id="newMenuIng1" required placeholder="Bahan 1 (Mis: Smoked Beef)"
+                                    class="w-full px-3 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                                <input type="text" id="newMenuIng2" required placeholder="Bahan 2 (Mis: Keju Cheddar)"
+                                    class="w-full px-3 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                                <input type="text" id="newMenuIng3" required placeholder="Bahan 3 (Mis: 100% Halal)"
+                                    class="w-full px-3 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Pilihan
+                                Varian (Pisahkan dengan koma)</label>
+                            <input type="text" id="newMenuVariants" required
+                                placeholder="Contoh: Original Mayo, Pedas Mentai, Extra Keju"
+                                class="w-full px-3.5 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label
+                                    class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Harga
+                                    (Rp)</label>
+                                <input type="number" id="newMenuPrice" required min="5000" step="1000"
+                                    placeholder="18000"
+                                    class="w-full px-3.5 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Kuota
+                                    Porsi</label>
+                                <input type="number" id="newMenuQuota" required min="1" max="100" placeholder="20"
+                                    class="w-full px-3.5 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label
+                                    class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Kategori</label>
+                                <select id="newMenuCategory"
+                                    class="w-full px-3 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                                    <option value="TEMAN_NUGAS">Teman Nugas</option>
+                                    <option value="LAUK_KOST">Lauk Anak Kost</option>
+                                    <option value="DESSERT">Dessert & Bakery</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Titik
+                                    Drop-Off</label>
+                                <select id="newMenuDropoff"
+                                    class="w-full px-3 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                                    <option value="Lobi Utama BINUS Medan">Lobi Utama</option>
+                                    <option value="Kantin Lt. 1 BINUS Medan">Kantin Lt. 1</option>
+                                    <option value="Area Parkir Mahasiswa">Area Parkir</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label
+                                    class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Jadwal
+                                    Pengantaran</label>
+                                <input type="text" id="newMenuDelivery" required value="Besok - 12.00 WIB"
+                                    class="w-full px-3.5 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Batas
+                                    Tutup PO</label>
+                                <input type="text" id="newMenuCloseIn" required value="06 Jam 00 Menit"
+                                    class="w-full px-3.5 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-3 rounded-full bg-crimson text-cream text-xs uppercase tracking-widest font-bold hover:bg-crimsonDark transition-all mt-2">
+                            Publish Kloter PO ke Katalog BiteNus
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-espresso text-cream pt-16 pb-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b editorial-border-light">
+
+                <div class="md:col-span-5 space-y-4">
+                    <div class="text-xs uppercase tracking-[0.25em] text-sand/75 font-semibold">Crave. Click. Crunch
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-cream">Gabung Notifikasi Kloter PO</h3>
+                    <p class="text-xs text-sand/75 leading-relaxed max-w-sm">
+                        Dapatkan kabar langsung ke email BINUS kamu setiap kali menu Most Wanted kembali membuka kloter
+                        baru di BiteNus.
+                    </p>
+                    <form onsubmit="handleNewsletter(event)" class="flex items-center gap-2 max-w-md pt-1">
+                        <input type="email" id="newsletterEmail" required placeholder="nama.mahasiswa@binus.ac.id"
+                            class="flex-1 bg-transparent border-b border-cream/40 py-2 text-xs text-cream placeholder:text-sand/50 focus:outline-none focus:border-cream">
+                        <button type="submit"
+                            class="px-5 py-2 rounded-full bg-cream text-espresso text-[11px] uppercase tracking-widest font-bold hover:bg-sand transition-all">
+                            Sign Up
+                        </button>
+                    </form>
+                </div>
+
+                <div class="md:col-span-4 space-y-3 text-xs">
+                    <p class="uppercase tracking-[0.2em] text-sand/60 font-semibold">Titik Drop-Off Resmi</p>
+                    <p class="text-cream/90 font-medium">BINUS University @Medan Campus</p>
+                    <p class="text-sand/75 leading-relaxed">
+                        1. Lobi Utama BINUS Medan (Meja Transit PO)<br>
+                        2. Kantin Lt. 1 BINUS Medan<br>
+                        3. Area Parkir Mahasiswa
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-3 text-xs">
+                    <p class="uppercase tracking-[0.2em] text-sand/60 font-semibold">Akses Cepat</p>
+                    <ul class="space-y-2 text-cream/85">
+                        <li><button onclick="openAuthModal('signin')"
+                                class="hover:text-sand underline underline-offset-4">Sign In Akun BINUSIAN</button></li>
+                        <li><button onclick="openAuthModal('register')"
+                                class="hover:text-sand underline underline-offset-4">Registrasi Mahasiswa Baru</button>
+                        </li>
+                        <li><button onclick="openHubModal('orders')"
+                                class="hover:text-sand underline underline-offset-4">Lacak Status Pre-Order</button>
+                        </li>
+                        <li><button onclick="openHubModal('seller')"
+                                class="hover:text-sand underline underline-offset-4">Dashboard Penjual & Rekap</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-12 pb-6 relative select-none text-center">
+                <div class="inline-flex flex-wrap justify-center gap-2 sm:gap-4 mb-2 sm:-mb-5 relative z-10">
+                    <span
+                        class="px-3.5 py-1 rounded-full bg-crimson text-cream text-[10px] sm:text-xs font-medium tracking-wider -rotate-3">BINUS
+                        Medan</span>
+                    <span
+                        class="px-3.5 py-1 rounded-full bg-sand text-espresso text-[10px] sm:text-xs font-medium tracking-wider rotate-2">Homemade
+                        Only</span>
+                    <span
+                        class="px-3.5 py-1 rounded-full bg-crimson text-cream text-[10px] sm:text-xs font-medium tracking-wider -rotate-2">Campus
+                        Pickup</span>
+                    <span
+                        class="px-3.5 py-1 rounded-full bg-sand text-espresso text-[10px] sm:text-xs font-medium tracking-wider rotate-3">Verified
+                        NIM</span>
+                </div>
+                <div
+                    class="font-display font-bold text-[16vw] lg:text-[146px] leading-[0.85] tracking-tight text-cream">
+                    Bite<span class="font-serif italic font-normal">Nus</span>
+                </div>
+                <p class="font-serif italic text-lg sm:text-2xl text-sand/85 mt-3 tracking-wide">Crave. Click. Crunch
+                </p>
+            </div>
+
+            <div
+                class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t editorial-border-light text-[11px] uppercase tracking-widest text-sand/60">
+                <span>BiteNus — BINUS Medan Student Culinary Pre-Order</span>
+                <span>Crave. Click. Crunch</span>
+            </div>
+        </div>
+    </footer>
+
+    <div id="authModal"
+        class="fixed inset-0 z-50 hidden bg-espressoDark/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+            class="bg-cream text-ink w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border editorial-border relative animate-fade-slide">
+            <button onclick="closeModal('authModal')"
+                class="absolute top-5 right-5 w-8 h-8 rounded-full border editorial-border flex items-center justify-center text-xs font-bold text-espresso hover:bg-sand">
+                X
+            </button>
+
+            <div class="mb-6">
+                <span class="text-[10px] uppercase tracking-[0.25em] text-crimson font-bold">Eksklusif BINUS
+                    Medan</span>
+                <h3 id="authModalTitle" class="font-display text-2xl sm:text-3xl font-bold text-espresso mt-1">Sign In
+                    BINUSIAN</h3>
+                <p class="text-xs text-muted mt-1">Gunakan email <span
+                        class="font-semibold text-espresso">@binus.ac.id</span> untuk keamanan transaksi kampus.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-sand mb-5">
+                <button type="button" id="tabSignIn" onclick="switchAuthTab('signin')"
+                    class="py-2 rounded-full text-xs uppercase tracking-wider font-bold bg-espresso text-cream transition-all">Sign
+                    In</button>
+                <button type="button" id="tabRegister" onclick="switchAuthTab('register')"
+                    class="py-2 rounded-full text-xs uppercase tracking-wider font-semibold text-espresso transition-all">Register</button>
+            </div>
+
+            <div id="authModalAlert" class="hidden mb-4 px-4 py-3 rounded-2xl text-xs font-semibold border"></div>
+
+            <form id="signInForm" onsubmit="handleSignIn(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1.5">Email
+                        BINUSIAN</label>
+                    <input type="email" id="loginEmail" required placeholder="nama.anda@binus.ac.id"
+                        class="w-full px-4 py-2.5 rounded-xl bg-sand/60 border editorial-border text-sm focus:outline-none focus:border-espresso">
+                </div>
+                <div>
+                    <label
+                        class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1.5">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Masukkan kata sandi"
+                        class="w-full px-4 py-2.5 rounded-xl bg-sand/60 border editorial-border text-sm focus:outline-none focus:border-espresso">
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3 rounded-full bg-espresso text-cream text-xs uppercase tracking-widest font-bold hover:bg-crimson transition-all">
+                    Sign In ke BiteNus
+                </button>
+
+                <div class="relative py-2">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t editorial-border"></div>
+                    </div>
+                    <div class="relative flex justify-center text-[10px] uppercase tracking-widest"><span
+                            class="bg-cream px-3 text-muted">Atau Akses Cepat</span></div>
+                </div>
+
+                <button type="button" onclick="demoLogin()"
+                    class="w-full py-2.5 rounded-full border border-espresso text-espresso text-xs uppercase tracking-wider font-semibold hover:bg-sand transition-all">
+                    Demo Sign In: Ara (Sistem Informasi B27)
+                </button>
+                <p class="text-[10px] text-center text-muted">Akun Demo: <code
+                        class="bg-sand px-1.5 py-0.5 rounded font-semibold text-espresso">ara.wijaya@binus.ac.id</code>
+                    / <code class="bg-sand px-1.5 py-0.5 rounded font-semibold text-espresso">bitenus2026</code></p>
+            </form>
+
+            <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Nama
+                        Lengkap</label>
+                    <input type="text" id="regName" required placeholder="Contoh: Nadya Putri"
+                        class="w-full px-4 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label
+                            class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">NIM</label>
+                        <input type="text" id="regNim" required placeholder="2702245109"
+                            class="w-full px-4 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Jurusan &
+                            Angkatan</label>
+                        <input type="text" id="regMajor" required placeholder="SI B27 / DKV B26"
+                            class="w-full px-4 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Email
+                        @binus.ac.id</label>
+                    <input type="email" id="regEmail" required placeholder="nadya.putri@binus.ac.id"
+                        class="w-full px-4 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Nomor
+                            WhatsApp</label>
+                        <input type="tel" id="regWa" required placeholder="0812xxxxxxxx"
+                            class="w-full px-4 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                    </div>
+                    <div>
+                        <label
+                            class="block text-[11px] uppercase tracking-wider font-bold text-espresso mb-1">Password</label>
+                        <input type="password" id="regPassword" required minlength="6" placeholder="Minimal 6 karakter"
+                            class="w-full px-4 py-2 rounded-xl bg-sand/60 border editorial-border text-xs focus:outline-none focus:border-espresso">
+                    </div>
+                </div>
+                <button type="submit"
+                    class="w-full py-3 rounded-full bg-crimson text-cream text-xs uppercase tracking-widest font-bold hover:bg-crimsonDark transition-all mt-2">
+                    Verifikasi & Buat Akun
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="orderModal"
+        class="fixed inset-0 z-50 hidden bg-espressoDark/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div
+            class="bg-cream text-ink w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border editorial-border relative my-8 animate-fade-slide">
+            <button onclick="closeModal('orderModal')"
+                class="absolute top-5 right-5 w-8 h-8 rounded-full border editorial-border flex items-center justify-center text-xs font-bold text-espresso hover:bg-sand">
+                X
+            </button>
+            <div id="orderModalContent">
+
+            </div>
+        </div>
+    </div>
+
+    <div id="hubModal"
+        class="fixed inset-0 z-50 hidden bg-espressoDark/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div
+            class="bg-cream text-ink w-full max-w-3xl rounded-3xl p-6 sm:p-8 shadow-2xl border editorial-border relative my-8 animate-fade-slide">
+            <button onclick="closeModal('hubModal')"
+                class="absolute top-5 right-5 w-8 h-8 rounded-full border editorial-border flex items-center justify-center text-xs font-bold text-espresso hover:bg-sand">
+                X
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2 pb-5 mb-6 border-b editorial-border">
+                <button id="hubTabOrders" onclick="switchHubTab('orders')"
+                    class="px-5 py-2 rounded-full text-xs uppercase tracking-wider font-bold bg-espresso text-cream transition-all">
+                    Pesanan Saya
+                </button>
+                <button id="hubTabSeller" onclick="switchHubTab('seller')"
+                    class="px-5 py-2 rounded-full text-xs uppercase tracking-wider font-semibold border editorial-border text-espresso hover:bg-sand transition-all">
+                    Seller Hub & Auto-Rekap
+                </button>
+            </div>
+
+            <div id="hubModalBody">
+
+            </div>
+        </div>
+    </div>
+
+    <div id="profileModal"
+        class="fixed inset-0 z-50 hidden bg-espressoDark/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div
+            class="bg-cream text-ink w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border editorial-border relative my-8 animate-fade-slide">
+            <button type="button" onclick="closeModal('profileModal')"
+                class="absolute top-5 right-5 w-8 h-8 rounded-full border editorial-border flex items-center justify-center text-xs font-bold text-espresso hover:bg-sand">
+                X
+            </button>
+            <div id="profileModalContent">
+
+            </div>
+        </div>
+    </div>
+
+    <div id="chatModal"
+        class="fixed inset-0 z-50 hidden bg-espressoDark/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div
+            class="bg-cream text-ink w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl border editorial-border relative my-8 animate-fade-slide">
+            <div
+                class="bg-espresso text-cream px-6 py-4 flex items-center justify-between border-b editorial-border-light">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.24em] text-sand/75 block">BiteNus Campus
+                        Messenger</span>
+                    <h3 class="font-display text-xl font-bold">Chat Penjual & Pembeli BINUS Medan</h3>
+                </div>
+                <button type="button" onclick="closeModal('chatModal')"
+                    class="w-8 h-8 rounded-full border border-cream/30 flex items-center justify-center text-xs font-bold text-cream hover:bg-cream hover:text-espresso transition-all">
+                    X
+                </button>
+            </div>
+            <div id="chatModalBody">
+
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" style="z-index: 99999;"
+        class="fixed bottom-5 right-5 z-[99999] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0">
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

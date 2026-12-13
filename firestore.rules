@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isBinusEmail() {
+      return isSignedIn()
+        && request.auth.token.email != null
+        && request.auth.token.email.matches('.*@binus\\.ac\\.id$');
+    }
+
+    match /bitenus_users/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow create, update: if isSignedIn() && request.auth.uid == uid;
+      allow delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /bitenus_menus/{menuId} {
+      allow read: if true;
+      allow create: if isBinusEmail() && (
+        request.resource.data.sellerUid == request.auth.uid ||
+        menuId.matches('^po-[1-8]$')
+      );
+      allow delete: if isBinusEmail()
+        && resource.data.sellerUid == request.auth.uid;
+      allow update: if isBinusEmail() && (
+        resource.data.sellerUid == request.auth.uid ||
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['quotaLeft', 'soldWeek', 'rating', 'reviewCount', 'reviewQuote', 'reviewAuthor'])
+      );
+    }
+
+    match /bitenus_orders/{orderId} {
+      allow read: if isSignedIn() && (
+        resource.data.buyerUid == request.auth.uid ||
+        resource.data.sellerUid == request.auth.uid
+      );
+      allow create: if isBinusEmail()
+        && request.resource.data.buyerUid == request.auth.uid;
+      allow update: if isBinusEmail() && (
+        resource.data.buyerUid == request.auth.uid ||
+        resource.data.sellerUid == request.auth.uid
+      );
+    }
+
+    match /bitenus_wishlist/{wishId} {
+      allow read: if true;
+      allow create: if isBinusEmail();
+      allow update: if isBinusEmail()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['votes', 'voterIds']);
+    }
+
+    match /bitenus_reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isBinusEmail()
+        && request.resource.data.buyerUid == request.auth.uid;
+    }
+
+    match /bitenus_newsletter/{docId} {
+      allow create, update: if request.resource.data.keys().hasOnly(['email', 'subscribedAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('.*@binus\\.ac\\.id$');
+      allow read, delete: if false;
+    }
+
+    match /bitenus_chats/{chatId} {
+      allow read: if isSignedIn() && (
+        resource.data.buyerUid == request.auth.uid ||
+        resource.data.sellerUid == request.auth.uid
+      );
+      allow create: if isBinusEmail() && (
+        request.resource.data.buyerUid == request.auth.uid ||
+        request.resource.data.sellerUid == request.auth.uid
+      );
+      allow update: if isBinusEmail() && (
+        resource.data.buyerUid == request.auth.uid ||
+        resource.data.sellerUid == request.auth.uid
+      );
+    }
+  }
+}

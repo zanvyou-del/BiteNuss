@@ -1,0 +1,4 @@
+.firebase/
+*firebase-adminsdk*.json
+.DS_Store
+Thumbs.db
